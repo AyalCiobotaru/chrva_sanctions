@@ -25,6 +25,13 @@ const users = [
     displayName: 'TCAGirls',
     salt: 'Jknz53gHmQnSIKAtrT1OcA',
     passwordHash: 'uKB5wb9oE7lqL8tuM8ZaIyj_dpM613KzrMxcU-uVg7E88jacNK43tfWm0Y0A8qAlOgh84uD_iHIQlq5cLJvRWA'
+  },
+  {
+    username: 'clubComm',
+    role: 'clubCommunications',
+    displayName: 'clubComm',
+    salt: 'igKUmStHo-2PC_4gLmH_oA',
+    passwordHash: 'f0A54RECZANyktyPI03hgIbSIuXn38y1lkg87GYbpTw-yMptM0EBo9SE_pyMLNA6lCvo3WqI1El4ddCcUQS2NQ'
   }
 ];
 
