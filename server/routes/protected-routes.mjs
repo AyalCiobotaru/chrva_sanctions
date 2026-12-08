@@ -26,7 +26,14 @@ import {
 import { excel, json, readJson } from './http.mjs';
 
 export async function handleProtectedRoutes({ appRoot, request, response, route, url }) {
-  requireSession(request);
+  const user = requireSession(request);
+
+  if (user.role === 'clubCommunications' && !isClubCommunicationsRoute(route)) {
+    const error = new Error('You do not have access to this page.');
+    error.statusCode = 403;
+    error.code = 'ERR_FORBIDDEN';
+    throw error;
+  }
 
   if (route === 'GET /api/migration/inventory') {
     requireRole(request, 'master');
@@ -34,7 +41,9 @@ export async function handleProtectedRoutes({ appRoot, request, response, route,
   }
 
   if (route === 'GET /api/clubs') {
-    return json(response, await searchClubs(url.searchParams));
+    return json(response, await searchClubs(url.searchParams, {
+      includeSensitive: user.role !== 'clubCommunications'
+    }));
   }
 
   if (route === 'POST /api/clubs') {
@@ -130,6 +139,12 @@ export async function handleProtectedRoutes({ appRoot, request, response, route,
   }
 
   return false;
+}
+
+function isClubCommunicationsRoute(route) {
+  return route === 'GET /api/clubs'
+    || route === 'GET /api/clubs/email-broadcast'
+    || route === 'POST /api/clubs/email-broadcast';
 }
 
 async function migrationInventory(appRoot) {

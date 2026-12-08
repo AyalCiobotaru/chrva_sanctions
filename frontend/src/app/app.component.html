@@ -55,15 +55,17 @@
               @if (menuOpen) {
                 <div class="section-menu" role="menu">
                   @for (section of navSections; track section.id) {
-                    <button
-                      type="button"
-                      role="menuitem"
-                      [class.active]="activeSection === section.id"
-                      (click)="switchSection(section.id)"
-                      >
-                      <strong>{{ section.label }}</strong>
-                      <span>{{ section.description }}</span>
-                    </button>
+                    @if (canShowSection(section, session)) {
+                      <button
+                        type="button"
+                        role="menuitem"
+                        [class.active]="activeSection === section.id"
+                        (click)="switchSection(section.id)"
+                        >
+                        <strong>{{ section.label }}</strong>
+                        <span>{{ section.description }}</span>
+                      </button>
+                    }
                   }
                 </div>
               }

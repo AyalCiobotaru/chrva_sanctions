@@ -17,7 +17,7 @@ import {
   validateClub
 } from './shared.mjs';
 
-export async function searchClubs(filters) {
+export async function searchClubs(filters, options = {}) {
   const pool = await getPool();
   const request = pool.request();
   const activeStatus = text(filters.get('activeStatus') || 'active').toLowerCase();
@@ -86,7 +86,14 @@ export async function searchClubs(filters) {
       (select count(*) from clubcontacts where grouping = 'Juniors' and active = 'Y') as activeTotal,
       (select count(*) from clubcontacts where inAttendance2024 = 'Yes') as attendingTotal
   `);
-  const clubs = result.recordset.map(mapClub);
+  const clubs = result.recordset.map(mapClub).map((club) => {
+    if (options.includeSensitive !== false) {
+      return club;
+    }
+
+    const { username, password, comments, ...safeClub } = club;
+    return safeClub;
+  });
 
   return {
     clubs,

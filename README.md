@@ -38,6 +38,9 @@ signed session cookie. The initial roles are:
 
 - `master`: full access, including Migration.
 - `toolsAdmin`: access to migrated tools except Migration.
+- `clubCommunications`: read-only access to the Clubs page plus permission to
+  preview and send club email broadcasts. This role cannot create or edit
+  clubs, export club data, or access tournament sanction workflows.
 
 Runtime configuration comes from environment files:
 

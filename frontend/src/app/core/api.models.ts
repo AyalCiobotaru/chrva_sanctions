@@ -6,7 +6,7 @@ export interface LegacyConfig {
   sanctionStatus: 'Open' | 'Closed';
 }
 
-export type AuthRole = 'master' | 'toolsAdmin' | 'generic';
+export type AuthRole = 'master' | 'toolsAdmin' | 'generic' | 'clubCommunications';
 
 export interface AuthUser {
   username: string;

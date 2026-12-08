@@ -15,6 +15,7 @@ interface NavItem {
   label: string;
   role?: string;
   blockedRoles?: string[];
+  allowedRoles?: string[];
   public?: boolean;
 }
 
@@ -57,10 +58,10 @@ export class AppComponent implements OnInit, OnDestroy {
   ];
   readonly adminNavItems: NavItem[] = [
     { path: '/clubs', label: 'Clubs' },
-    { path: '/coordinators', label: 'Coordinators' },
-    { path: '/tournaments', label: 'AES Tournaments' },
-    { path: '/reports', label: 'Reports' },
-    { path: '/admin/sanction-requests/current', label: 'Sanction Requests', blockedRoles: ['generic'] },
+    { path: '/coordinators', label: 'Coordinators', blockedRoles: ['clubCommunications'] },
+    { path: '/tournaments', label: 'AES Tournaments', blockedRoles: ['clubCommunications'] },
+    { path: '/reports', label: 'Reports', blockedRoles: ['clubCommunications'] },
+    { path: '/admin/sanction-requests/current', label: 'Sanction Requests', allowedRoles: ['master', 'toolsAdmin'] },
     { path: '/migration', label: 'Migration', role: 'master' }
   ];
   readonly clubNavItems: NavItem[] = [
@@ -120,6 +121,10 @@ export class AppComponent implements OnInit, OnDestroy {
       return false;
     }
 
+    if (session.user && item.allowedRoles && !item.allowedRoles.includes(session.user.role)) {
+      return false;
+    }
+
     return item.path === '/' || item.public === true || session.authenticated;
   }
 
@@ -137,6 +142,10 @@ export class AppComponent implements OnInit, OnDestroy {
     this.activeSection = section;
     this.menuOpen = false;
     void this.router.navigateByUrl(option.landingPath);
+  }
+
+  canShowSection(section: NavSectionOption, session: AuthSession): boolean {
+    return !(session.user?.role === 'clubCommunications' && section.id === 'clubs');
   }
 
   logoutClub(): void {

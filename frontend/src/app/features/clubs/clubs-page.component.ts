@@ -1,9 +1,10 @@
 import { AsyncPipe } from '@angular/common';
 import { ChangeDetectorRef, Component } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { finalize, merge, startWith, Subject, switchMap } from 'rxjs';
+import { finalize, map, merge, startWith, Subject, switchMap } from 'rxjs';
 import { ClubEmailBroadcast, ClubEmailRecipient, ClubSearch, ClubSummary, NewClubRequest } from '@core/api.models';
 import { ChrvaApiService } from '@core/chrva-api.service';
+import { AuthService } from '@core/auth.service';
 import { getHttpErrorMessage } from '@core/http-error';
 import { ClubFormComponent } from './club-form/club-form.component';
 import { ModalComponent } from '@util/modal/modal.component';
@@ -66,6 +67,10 @@ export class ClubsPageComponent {
 
   private readonly refresh$ = new Subject<void>();
 
+  readonly canManageClubs$ = this.auth.session$.pipe(
+    map((session) => session.user?.role !== 'clubCommunications')
+  );
+
   readonly clubs$ = merge(this.form.valueChanges, this.refresh$).pipe(
     startWith(null),
     switchMap(() => this.api.searchClubs(this.toSearch()))
@@ -73,6 +78,7 @@ export class ClubsPageComponent {
 
   constructor(
     private readonly api: ChrvaApiService,
+    private readonly auth: AuthService,
     private readonly changeDetector: ChangeDetectorRef,
     private readonly fb: FormBuilder
   ) {}

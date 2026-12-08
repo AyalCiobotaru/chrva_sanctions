@@ -52,22 +52,46 @@ export const routes: Routes = [
     canActivate: [sanctionClubGuard],
     title: 'View Sanction Request'
   },
-  { path: 'clubs', component: ClubsPageComponent, canActivate: [authGuard], title: 'Club Contacts' },
-  { path: 'coordinators', component: CoordinatorsPageComponent, canActivate: [authGuard], title: 'Regional Junior Contacts' },
-  { path: 'tournaments', component: TournamentsPageComponent, canActivate: [authGuard], title: 'AES Tournaments' },
-  { path: 'reports', component: ReportsPageComponent, canActivate: [authGuard], title: 'Reports' },
+  {
+    path: 'clubs',
+    component: ClubsPageComponent,
+    canActivate: [authGuard],
+    data: { allowedRoles: ['master', 'toolsAdmin', 'generic', 'clubCommunications'] },
+    title: 'Club Contacts'
+  },
+  {
+    path: 'coordinators',
+    component: CoordinatorsPageComponent,
+    canActivate: [authGuard],
+    data: { allowedRoles: ['master', 'toolsAdmin', 'generic'] },
+    title: 'Regional Junior Contacts'
+  },
+  {
+    path: 'tournaments',
+    component: TournamentsPageComponent,
+    canActivate: [authGuard],
+    data: { allowedRoles: ['master', 'toolsAdmin', 'generic'] },
+    title: 'AES Tournaments'
+  },
+  {
+    path: 'reports',
+    component: ReportsPageComponent,
+    canActivate: [authGuard],
+    data: { allowedRoles: ['master', 'toolsAdmin', 'generic'] },
+    title: 'Reports'
+  },
   {
     path: 'admin/sanction-requests/current',
     component: AdminCurrentSanctionRequestsPageComponent,
     canActivate: [authGuard],
-    data: { blockedRoles: ['generic'] },
+    data: { allowedRoles: ['master', 'toolsAdmin'] },
     title: 'Admin Current Sanction Requests'
   },
   {
     path: 'admin/sanction-requests/:id/edit',
     component: SanctionRequestFormPageComponent,
     canActivate: [authGuard],
-    data: { blockedRoles: ['generic'] },
+    data: { allowedRoles: ['master', 'toolsAdmin'] },
     title: 'Edit Sanction Request'
   },
   {
